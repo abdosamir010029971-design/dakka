@@ -592,6 +592,13 @@ body.light .onl-msg.err{color:#b23b3b}
 body.light .onl-msg.ok{color:#0a7a52}
 
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دكة">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 </head>
 <body>
 
@@ -687,7 +694,7 @@ body.light .onl-msg.ok{color:#0a7a52}
     <div class="rowbtns" style="margin-top:6px">
       <button class="btn danger" id="btnReset" style="flex:1">مسح كل حاجة والبدء من جديد</button>
     </div>
-    <p class="ver">دكة · نسخة v10</p>
+    <p class="ver">دكة · نسخة v11</p>
   </section>
 
   <section class="view" id="v-market" hidden>
@@ -2904,6 +2911,13 @@ onlSaved();
 initTheme();
 try{ load(); }catch(e){ try{ console.warn("dakka load", e); }catch(_){} }
 try{ renderAll(); }catch(e){ try{ console.warn("dakka render", e); }catch(_){} }
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
 </script>
 </body>
 </html>
